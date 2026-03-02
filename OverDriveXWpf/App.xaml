@@ -1,0 +1,18 @@
+﻿
+    <Application x:Class="OverDriveXWpf.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:OverDriveXWpf"
+             xmlns:converters="clr-namespace:OverDriveXWpf.Converters"
+             StartupUri="Views/LoginView.xaml">
+    <Application.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <converters:InverseBoolToVisibilityConverter x:Key="InvBoolToVis"/>
+        <converters:NullToVisibilityConverter x:Key="NullToVis"/>
+        <converters:NullToCollapsedConverter x:Key="NullToCollapsed"/>
+        <converters:ResultToColorConverter x:Key="ResultToColor"/>
+        <converters:ResultToLabelConverter x:Key="ResultToLabel"/>
+        <converters:RankToColorConverter x:Key="RankToColor"/>
+        <converters:OnlineStatusToBrushConverter x:Key="OnlineToBrush"/>
+    </Application.Resources>
+</Application>

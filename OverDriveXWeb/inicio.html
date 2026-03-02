@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - OverDriveX</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <!-- Top Navbar (Copied from index.html) -->
+        <nav class="navbar dashboard-navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-text">OverDrive</span><span class="logo-x">X</span>
+            </a>
+            <div class="nav-links">
+                <a href="clasificacion.html" class="nav-item">CLASIFICACION</a>
+                <a href="wallpapers.html" class="nav-item">WALLPAPERS</a>
+                <a href="descargas.html" class="nav-item">DESCARGAR</a>
+                <!-- User Menu will be injected here by auth.js -->
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="welcome-section">
+                <h1>Bienvenido, <span id="welcome-username">JohnDoe</span></h1>
+                <p>Resumen de tu actividad en Fight Arena</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <!-- Rank Card -->
+                <div class="stat-card rank-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-trophy"></i> Rango General
+                    </div>
+                    <div class="card-body">
+                        <h2 id="global-rank">Maestro Supremo</h2>
+                        <div class="rank-details">
+                            <span id="player-level">Nivel 47</span> • <span id="player-xp">2847 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Win Streak Card -->
+                <div class="stat-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-bullseye"></i> Racha de Victorias
+                    </div>
+                    <div class="card-body">
+                        <h2 class="highlight-green" id="total-wins">12 partidas</h2>
+                        <div class="sub-text">¡Récord personal!</div>
+                    </div>
+                </div>
+
+                <!-- Friends Online Card -->
+                <div class="stat-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-user-group"></i> Amigos Conectados
+                    </div>
+                    <div class="card-body">
+                        <h2 class="highlight-blue" id="friends-count">0 / 0</h2>
+                        <div class="sub-text" id="pending-requests-count">0 solicitudes pendientes</div>
+                    </div>
+                </div>
+
+                <!-- Tournaments Card -->
+                <div class="stat-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-trophy"></i> Torneos Activos
+                    </div>
+                    <div class="card-body">
+                        <h2 class="highlight-gold" id="total-matches">3 torneos</h2>
+                        <div class="sub-text">1 en cuartos de final</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-row">
+                <!-- Recent Activity -->
+                <div class="recent-activity-section">
+                    <h3>Actividad Reciente</h3>
+                    <div class="activity-list" id="activity-list">
+                        <!-- Activity items will be injected here -->
+                        <div class="activity-item">
+                            <div class="game-icon"><i class="fa-solid fa-gamepad"></i></div>
+                            <div class="activity-details">
+                                <h4>Street Fighter VI</h4>
+                                <p>vs DragonSlayer99</p>
+                            </div>
+                            <div class="activity-result win">
+                                <span class="badge build-win">Victoria</span>
+                                <span class="time">Hace 15 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions-section">
+                    <h3>Acciones Rápidas</h3>
+                    <a href="buscarPartida.html" class="action-card red-bg"
+                        style="text-decoration: none; color: inherit;">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <h2>Buscar Partida</h2>
+                    </a>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+
+</body>
+
+</html>

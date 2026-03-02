@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneos - OverDriveX</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="torneo.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="tournament-page">
+    <div class="dashboard-container">
+        <!-- Top Navbar -->
+        <nav class="navbar dashboard-navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-text">OverDrive</span><span class="logo-x">X</span>
+            </a>
+            <div class="nav-links">
+                <a href="inicio.html" class="nav-item">INICIO</a>
+                <a href="clasificacion.html" class="nav-item">CLASIFICACION</a>
+                <a href="wallpapers.html" class="nav-item">WALLPAPERS</a>
+                <a href="descargas.html" class="nav-item">DESCARGAR</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="welcome-section tournament-header">
+                <div>
+                    <h1>Torneos</h1>
+                    <p>Compite contra los mejores jugadores</p>
+                </div>
+                <div class="tournament-actions">
+                    <button id="btn-create-tournament" class="btn-tournament-action btn-green">
+                        <i class="fa-solid fa-plus"></i> Crear Torneo
+                    </button>
+                    <button id="btn-join-private" class="btn-tournament-action btn-red">
+                        <i class="fa-solid fa-trophy"></i> Unirse a Torneo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Tournament Card (If any) -->
+            <div id="active-tournament-section" class="active-tournament-card" style="display: none;">
+                <div class="tournament-card-header">
+                    <div class="tournament-info-main">
+                        <i class="fa-solid fa-trophy trophy-highlight"></i>
+                        <div>
+                            <h2 id="active-t-name">Street Fighter VI Pro League</h2>
+                            <p id="active-t-meta">Street Fighter VI • 128 participantes</p>
+                        </div>
+                    </div>
+                    <div class="tournament-status-badge in-progress">En Progreso</div>
+                </div>
+                <div class="current-round-info">
+                    <i class="fa-solid fa-circle-nodes"></i> Ronda Actual: <span id="active-t-round">Cuartos de
+                        Final</span>
+                </div>
+            </div>
+
+            <!-- My Progress in Tournament -->
+            <div id="my-progress-section" class="stats-grid progress-grid" style="display: none;">
+                <div class="stat-card progress-card win">
+                    <div class="card-body">
+                        <div class="progress-icon"><i class="fa-solid fa-medal"></i></div>
+                        <div>
+                            <h2>1-0</h2>
+                            <p>Récord del torneo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card progress-card pos">
+                    <div class="card-body">
+                        <div class="progress-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <div>
+                            <h2>Top 4</h2>
+                            <p>Posición actual</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card progress-card rounds">
+                    <div class="card-body">
+                        <div class="progress-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <h2>2 rondas</h2>
+                            <p>Hasta la final</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tournament Bracket -->
+            <div id="bracket-section" class="content-row bracket-container" style="display: none;">
+                <h3>Bracket del Torneo</h3>
+                <div class="bracket-rounds" id="bracket-rounds">
+                    <!-- Rounds will be injected here -->
+                </div>
+            </div>
+
+            <!-- Available Tournaments -->
+            <div class="available-tournaments-section">
+                <h3>Torneos Disponibles</h3>
+                <div class="tournaments-grid" id="tournaments-grid">
+                    <!-- Tournament cards will be injected here -->
+                    <div class="loading-spinner">Cargando torneos...</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Create Tournament Modal -->
+    <div id="create-modal" class="modal">
+        <div class="auth-card">
+            <h2>Crear Torneo</h2>
+            <p>Configura tu torneo personalizado</p>
+            <form id="create-tournament-form">
+                <div class="form-group">
+                    <label>Nombre del Torneo</label>
+                    <input type="text" id="t-name" class="form-control" placeholder="Ej: Masters Series 2024" required>
+                </div>
+                <div class="form-group">
+                    <label>Juego</label>
+                    <select id="t-game" class="form-control" required>
+                        <option value="Street Fighter VI">Street Fighter VI</option>
+                        <option value="Tekken 8">Tekken 8</option>
+                        <option value="Mortal Kombat 1">Mortal Kombat 1</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Participantes Máximos</label>
+                    <input type="number" id="t-max" class="form-control" value="8" min="2" max="64">
+                </div>
+                <div class="form-group">
+                    <label>Premio</label>
+                    <input type="text" id="t-prize" class="form-control" placeholder="Ej: $500">
+                </div>
+                <button type="submit" class="btn-auth">Crear Torneo</button>
+                <button type="button" id="close-modal-btn" class="btn-auth"
+                    style="background: #333; margin-top: 0.5rem;">Cerrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bracket View Modal (New Stylized Version) -->
+    <div id="bracket-modal" class="modal">
+        <div class="bracket-modal-content">
+            <span class="close-bracket-modal">&times;</span>
+            <div class="bracket-modal-header">
+                <i class="fa-solid fa-trophy"></i>
+                <h2 id="modal-tournament-name">Street Fighter VI Pro League</h2>
+            </div>
+
+            <div class="bracket-visualizer">
+                <!-- Column: Round 1 -->
+                <div class="bracket-column">
+                    <div class="round-badge">Octavos de Final</div>
+                    <div id="round-1-matches" class="matches-list">
+                        <!-- Matches injected here -->
+                    </div>
+                </div>
+
+                <!-- Column: Round 2 -->
+                <div class="bracket-column">
+                    <div class="round-badge">Semifinales</div>
+                    <div id="round-2-matches" class="matches-list">
+                        <!-- Matches injected here -->
+                    </div>
+                </div>
+
+                <!-- Column: Finals -->
+                <div class="bracket-column final-column">
+                    <div class="round-badge gold">Final</div>
+                    <div id="round-3-matches" class="matches-list">
+                        <!-- Final match injected here -->
+                    </div>
+                </div>
+
+                <!-- Winner Section -->
+                <div class="winner-announcement">
+                    <div class="winner-trophy"><i class="fa-solid fa-crown"></i></div>
+                    <p>Campeón</p>
+                    <h3 id="tournament-winner-name">TBD</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="torneos.js"></script>
+</body>
+
+</html>

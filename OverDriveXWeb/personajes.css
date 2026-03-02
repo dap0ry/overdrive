@@ -1,0 +1,375 @@
+/* personajes.css */
+
+.character-select-page {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    background-color: #050a14;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+    color: white;
+}
+
+/* Backgrounds */
+.dynamic-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s ease-in-out;
+    filter: blur(8px) brightness(0.3) saturate(1.2);
+    z-index: -2;
+}
+
+.overlay-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: radial-gradient(circle, rgba(0, 150, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Navbar Tuning */
+.selector-navbar {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent) !important;
+    border-bottom: none !important;
+    backdrop-filter: none !important;
+    z-index: 100;
+}
+
+.header-center .glow-text {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(0, 200, 255, 0.8), 0 0 20px rgba(0, 200, 255, 0.5);
+}
+
+.controls-hint {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #aaddff;
+    text-shadow: 0 0 5px rgba(0, 200, 255, 0.5);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 200, 255, 0.3);
+}
+
+/* Main Layout */
+.split-layout {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 80px);
+    /* minus navbar */
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   Left Section (3D Coverflow)
+========================================= */
+.left-section {
+    width: 45vw;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    perspective: 1200px;
+    /* Crucial for 3D coverflow effect */
+}
+
+.coverflow-container {
+    position: relative;
+    width: 100%;
+    height: 70%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+.coverflow-item {
+    position: absolute;
+    width: 350px;
+    height: 550px;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    background: rgba(10, 10, 10, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 0;
+    pointer-events: none;
+    transform: translateZ(-1000px) scale(0.5); /* Default far-away state */
+}
+
+.coverflow-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Coverflow States */
+.coverflow-item.prev {
+    transform: translateX(-60%) translateZ(-300px) rotateY(45deg);
+    opacity: 0.4;
+    filter: brightness(0.5);
+    z-index: 1;
+}
+
+.coverflow-item.next {
+    transform: translateX(60%) translateZ(-300px) rotateY(-45deg);
+    opacity: 0.4;
+    filter: brightness(0.5);
+    z-index: 1;
+}
+
+.coverflow-item.current {
+    transform: translateX(0) translateZ(150px) rotateY(0deg);
+    opacity: 1;
+    filter: brightness(1);
+    z-index: 5;
+    box-shadow: 0 0 50px rgba(0, 200, 255, 0.8), inset 0 0 25px rgba(255, 255, 255, 0.3);
+    border: 3px solid rgba(255, 255, 255, 1);
+}
+
+/* Hidden States */
+.coverflow-item.hidden,
+.coverflow-item.hidden-left,
+.coverflow-item.hidden-right {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    visibility: hidden;
+    /* Strict hiding */
+}
+
+.coverflow-item.hidden-left {
+    transform: translateX(-150%) translateZ(-1000px) rotateY(90deg) scale(0.5);
+}
+
+.coverflow-item.hidden-right {
+    transform: translateX(150%) translateZ(-1000px) rotateY(-90deg) scale(0.5);
+}
+
+/* Ensure active items are visible */
+.coverflow-item.current,
+.coverflow-item.prev,
+.coverflow-item.next {
+    visibility: visible;
+}
+
+.character-info-display {
+    text-align: center;
+    margin-top: 20px;
+    z-index: 10;
+}
+
+.character-info-display h2 {
+    font-size: 2.5rem;
+    margin: 0;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #000, 0 0 15px rgba(0, 200, 255, 0.8);
+    letter-spacing: 2px;
+}
+
+.character-info-display h3 {
+    font-size: 1.2rem;
+    margin: 5px 0 0 0;
+    color: #ff0055;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: border;
+    text-shadow: 1px 1px 0 #000;
+}
+
+
+/* =========================================
+   Right Section (3D Grid Selector)
+========================================= */
+.right-section {
+    width: 55vw;
+    height: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.grid-3d-wrapper {
+    perspective: 1500px;
+    width: 100%;
+    height: 85%;
+    display: flex;
+    align-items: center;
+}
+
+.grid-3d-container {
+    transform-style: preserve-3d;
+    /* Inclinación 3D hacia atrás como en la referencia de BB */
+    transform: rotateY(-15deg) rotateX(10deg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    max-height: 100%;
+}
+
+
+/* Roster Rows inside 3D Grid */
+.game-row-3d {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(0, 20, 60, 0.95), rgba(0, 10, 30, 0.7));
+    padding: 4px;
+    border: 1px solid rgba(0, 150, 255, 0.3);
+    border-left: 5px solid rgba(0, 150, 255, 0.8);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.6);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.game-row-3d.active-row {
+    border-color: rgba(0, 200, 255, 0.8);
+    border-left-color: #ff0055;
+    transform: translateZ(20px);
+    /* Ligero pop forward de la fila entera */
+    background: linear-gradient(90deg, rgba(30, 0, 15, 0.95), rgba(0, 10, 30, 0.8));
+}
+
+.game-logo-box {
+    width: 120px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    border-right: 2px solid rgba(255, 255, 255, 0.1);
+    margin-right: 10px;
+}
+
+.game-logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.game-logo-box .game-logo-text {
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: center;
+    color: #ccc;
+    text-transform: uppercase;
+}
+
+.chars-row-container {
+    display: flex;
+    gap: 4px;
+}
+
+/* Character Icons in Grid */
+.char-grid-icon {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #222;
+    overflow: hidden;
+    position: relative;
+    filter: brightness(0.5) grayscale(40%);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: translateZ(0);
+}
+
+.char-grid-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Highlight Selected Icon (Pop-out 3D effect) */
+.char-grid-icon.selected {
+    border: 3px solid #fff;
+    filter: brightness(1.2) grayscale(0%);
+    /* Movimiento en Z hacia el usuario (pop-out) e incremento de tamaño */
+    transform: translateZ(60px) scale(1.3);
+    z-index: 20;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 0, 85, 0.8);
+}
+
+.char-grid-icon.selected::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid #ff0055;
+    animation: pulseBorder 1.5s infinite;
+    pointer-events: none;
+    z-index: 21;
+}
+
+@keyframes pulseBorder {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 0;
+    }
+}
+
+/* Footer Save Prompt */
+.footer-prompts {
+    position: absolute;
+    bottom: 2rem;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    z-index: 50;
+}
+
+.prompt-box {
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.9), transparent);
+    padding: 10px 60px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-indicator {
+    background: #eef;
+    color: #000;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 900;
+    box-shadow: 0 2px 0 #888, 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.save-success {
+    color: #00ff88 !important;
+    text-shadow: 0 0 10px #00ff88;
+}

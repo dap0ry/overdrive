@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallpapers - OverDriveX</title>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-text">OverDrive</span><span class="logo-x">X</span>
+        </a>
+        <div class="nav-links">
+            <a href="clasificacion.html" class="nav-item">CLASIFICACION</a>
+            <a href="wallpapers.html" class="nav-item">WALLPAPERS</a>
+            <a href="descargas.html" class="nav-item">DESCARGAR</a>
+            <a href="login.html" class="btn-login">INICIAR SESIÓN</a>
+            <a href="register.html" class="btn-signup">REGISTRARSE</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content-wrapper">
+        <div class="wallpapers-container">
+            <header class="wallpapers-header">
+                <h2>Los wallpapers oficiales de OverDriveX</h2>
+            </header>
+
+            <div class="wallpapers-grid">
+                <div class="wallpaper-item">
+                    <img src="images/guiltygearWallpaper.jpg" alt="Guilty Gear">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/tekken8Wallpaper.jpg" alt="Tekken 8">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/skullGirlsWallpaper.jpg" alt="SkullGirls">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/deadOrAlive5Wallpaper.jpg" alt="Dead or Alive 5">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/deadOrAlive6Wallpaper.jpg" alt="Dead or Alive 6">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/streetFigfhter6.jpg" alt="Street Fighter 6">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/guiltyGearXrd2Wallpaper.jpg" alt="Guilty Gear Xrd 2">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/blazeBlueCrossBattle.jpg" alt="BlazBlue Cross Battle">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/soulCalibur6Wallpaper.jpg" alt="SoulCalibur 6">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/persona4ArenaMax.jpg" alt="Persona 4 Arena Max">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/kof15Wallpaper.jpg" alt="KOF 15">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/mk11Wallpaper.jpg" alt="MK 11">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/brawhallaWallpaper.jpg" alt="Brawhalla">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/fighterZWallpaper.jpg" alt="FighterZ">
+                </div>
+                <div class="wallpaper-item">
+                    <img src="images/guiltyGearWallpaper.png" alt="Guilty Gear Special">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Wallpaper Modal -->
+    <div id="wallpaperModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImg" src="" alt="Enlarged Wallpaper">
+            <div class="modal-footer">
+                <a id="downloadBtn" href="#" download class="btn-auth">
+                    <i class="fas fa-download"></i> Descargar Imagen
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,626 @@
+/* Tournament Page Custom Styles */
+.tournament-page {
+    background-color: #050505;
+}
+
+.tournament-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.tournament-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-tournament-action {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, background 0.2s;
+    font-size: 0.9rem;
+}
+
+.btn-green {
+    background: #008643;
+    color: white;
+}
+
+.btn-green:hover {
+    background: #00a854;
+    transform: translateY(-2px);
+}
+
+.btn-red {
+    background: #ff0000;
+    color: white;
+}
+
+.btn-red:hover {
+    background: #ff4444;
+    transform: translateY(-2px);
+}
+
+/* Active Tournament Card */
+.active-tournament-card {
+    background: linear-gradient(135deg, rgba(80, 0, 0, 0.4) 0%, rgba(15, 15, 15, 0.9) 100%);
+    border: 1px solid #ff000033;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.active-tournament-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #ff0000;
+}
+
+.tournament-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.tournament-info-main {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.trophy-highlight {
+    font-size: 3rem;
+    color: #ffaa00;
+}
+
+.tournament-info-main h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+}
+
+.tournament-info-main p {
+    color: #888;
+}
+
+.tournament-status-badge {
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.tournament-status-badge.in-progress {
+    background: rgba(0, 200, 100, 0.2);
+    color: #00ff88;
+    border: 1px solid #00ff8844;
+}
+
+.current-round-info {
+    font-size: 1rem;
+    color: #ffaa00;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Progress Grid */
+.progress-grid {
+    margin-bottom: 3rem;
+}
+
+.progress-card .card-body {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.progress-icon {
+    font-size: 2.5rem;
+    opacity: 0.8;
+}
+
+.progress-card.win .progress-icon {
+    color: #00ff88;
+}
+
+.progress-card.pos .progress-icon {
+    color: #00a2ff;
+}
+
+.progress-card.rounds .progress-icon {
+    color: #ffaa00;
+}
+
+.progress-card h2 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.progress-card p {
+    color: #888;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Bracket Visualization */
+.bracket-container {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 1.5rem !important;
+    margin-bottom: 4rem;
+}
+
+.bracket-rounds {
+    display: flex;
+    gap: 4rem;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2rem;
+    align-items: center;
+}
+
+.round-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 250px;
+}
+
+.round-title {
+    background: #ff0000;
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: center;
+    align-self: center;
+    margin-bottom: 1rem;
+}
+
+.match-box {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.match-box:hover {
+    border-color: #ff000044;
+    transform: scale(1.02);
+}
+
+.match-box.my-match {
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+.match-participant {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+}
+
+.match-participant:last-child {
+    border-bottom: none;
+}
+
+.match-participant.winner {
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.match-participant.winner .p-name {
+    color: #00ff88;
+}
+
+.match-participant.winner .p-name::before {
+    content: '\f521';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-right: 0.5rem;
+    color: #ffd700;
+}
+
+.p-name {
+    font-weight: 600;
+    color: #888;
+}
+
+.p-score {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.next-match-overlay {
+    background: linear-gradient(to right, #ffaa00, #ff5500);
+    color: white;
+    text-align: center;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* Tournaments Grid */
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.t-card {
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid #1a1a1a;
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+    overflow: hidden;
+}
+
+.t-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff000044;
+}
+
+.t-card-icon {
+    font-size: 2.5rem;
+    color: #ff0000;
+    margin-bottom: 1.5rem;
+}
+
+.t-card-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #00c864;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.t-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.t-card .t-game {
+    color: #888;
+    margin-bottom: 2rem;
+}
+
+.t-card-stats {
+    margin-bottom: 2rem;
+}
+
+.t-stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.t-stat-label {
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.t-stat-value {
+    font-weight: 700;
+}
+
+.t-stat-value.prize {
+    color: #ffaa00;
+}
+
+.btn-join-t {
+    width: 100%;
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-join-t:hover {
+    background: #ff4444;
+}
+
+.btn-join-t:disabled {
+    background: #333;
+    cursor: not-allowed;
+}
+
+/* Modal Fixes */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+/* --- NEW STYLIZED BRACKET MODAL --- */
+.bracket-modal-content {
+    background: #000;
+    border: 1px solid #1a1a1a;
+    border-radius: 20px;
+    width: 95%;
+    max-width: 1400px;
+    min-height: 85vh;
+    padding: 3rem;
+    position: relative;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 1);
+    animation: modalFadeIn 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-bracket-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2.5rem;
+    color: #444;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-bracket-modal:hover {
+    color: #fff;
+}
+
+.bracket-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 1.5rem;
+}
+
+.bracket-modal-header i {
+    font-size: 2.5rem;
+    color: #ff0000;
+}
+
+.bracket-modal-header h2 {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.bracket-visualizer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+    flex-grow: 1;
+    overflow-x: auto;
+    padding: 2rem;
+}
+
+.bracket-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4rem;
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Round Badges from Image: Rounded Red Pills */
+.round-badge {
+    background: #ff0000;
+    color: white;
+    padding: 0.4rem 2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-align: center;
+    width: fit-content;
+    margin: 0 auto 2.5rem auto;
+    text-transform: capitalize;
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+}
+
+.round-badge.gold {
+    background: #ffa500;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3);
+}
+
+.round-badge.gold::before {
+    content: '\f091';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+}
+
+.matches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* Match Card Style from Image */
+.m-match-box {
+    background: #111111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    width: 100%;
+    overflow: hidden;
+    transition: transform 0.2s;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.m-match-box:hover {
+    transform: scale(1.02);
+}
+
+/* Active Match (Glowing Red) - Full Red Background */
+.m-match-box.active-match {
+    background: #990000;
+    /* Darker red matching the image glow background */
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+    padding: 0;
+}
+
+.m-participant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    min-height: 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.m-participant:last-child {
+    border-bottom: none;
+}
+
+/* Winner Green Background for their specific row */
+.m-participant.winner {
+    background: rgba(0, 150, 80, 0.25);
+}
+
+.m-name {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.m-participant.winner .m-name {
+    color: #ff8888;
+    /* Winner text color as in the provided image */
+}
+
+.winner-crown {
+    color: #ffd700;
+    font-size: 1.1rem;
+}
+
+.m-score {
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+/* Yellow Button Tu Próximo Combate */
+.next-match-label {
+    background: #ffaa00;
+    color: #000;
+    text-align: center;
+    padding: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    width: 90%;
+    margin: 0.5rem auto 0.8rem auto;
+    border-radius: 8px;
+    text-transform: capitalize;
+}
+
+/* Winner Announcement Area */
+.winner-announcement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 165, 0, 0.4);
+    border-radius: 20px;
+    padding: 3rem 4rem;
+    min-width: 350px;
+    background: rgba(20, 15, 0, 0.5);
+    margin-left: 2rem;
+}
+
+.winner-trophy {
+    font-size: 5rem;
+    color: #ffaa00;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 20px rgba(255, 165, 0, 0.3));
+}
+
+.winner-announcement p {
+    color: #666;
+    text-transform: capitalize;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.winner-announcement h3 {
+    font-size: 2rem;
+    color: #fff;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* --- UTILS --- */
+.btn-view {
+    background: #1a1a1a !important;
+    border: 1px solid #333 !important;
+}
+
+.btn-view:hover {
+    background: #2a2a2a !important;
+}

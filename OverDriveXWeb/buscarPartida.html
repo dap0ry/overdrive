@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Partida - OverDriveX</title>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="matchmaking-page no-scroll">
+    <div class="auth-bg"></div>
+
+    <div class="matchmaking-container">
+        <!-- Selector de Juegos Carrusel -->
+        <div id="game-selector" class="match-card carrousel-selector">
+            <h2>ELIGE TUS JUEGOS</h2>
+            <p>Haz clic en las imágenes para activarlos</p>
+
+            <div class="swiper selectorSwiper">
+                <div class="swiper-wrapper" id="swiper-wrapper">
+                    <div class="swiper-slide game-item selected" data-slug="street-fighter-6">
+                        <img src="images/streetFigfhter6.jpg" alt="SF6">
+                        <div class="check-overlay"><i class="fa-solid fa-check"></i></div>
+                        <span>STREET FIGHTER 6</span>
+                    </div>
+                    <div class="swiper-slide game-item selected" data-slug="tekken-8">
+                        <img src="images/tekken8Wallpaper.jpg" alt="Tekken 8">
+                        <div class="check-overlay"><i class="fa-solid fa-check"></i></div>
+                        <span>TEKKEN 8</span>
+                    </div>
+                    <div class="swiper-slide game-item selected" data-slug="dragon-ball-fighterz">
+                        <img src="images/fighterZWallpaper.jpg" alt="DBFZ">
+                        <div class="check-overlay"><i class="fa-solid fa-check"></i></div>
+                        <span>DB FIGHTER Z</span>
+                    </div>
+                    <div class="swiper-slide game-item selected" data-slug="guilty-gear-strive">
+                        <img src="images/guiltyGearWallpaper.png" alt="GGST">
+                        <div class="check-overlay"><i class="fa-solid fa-check"></i></div>
+                        <span>GUILTY GEAR STRIVE</span>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+
+            <div class="bottom-action">
+                <button id="start-search-btn" class="btn-auth-premium pulsate">BUSCAR PARTIDA</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Busqueda (Cola) -->
+        <div id="searching-screen" class="searching-overlay" style="display: none;">
+            <div class="search-circle-wrapper">
+                <div class="search-title-compact">BUSCANDO</div>
+                <div class="bridget-loader mini">
+                    <img src="images/bridgetLoading.gif" alt="Cargando...">
+                </div>
+                <div class="dots-animation"><span>.</span><span>.</span><span>.</span></div>
+            </div>
+            <button id="cancel-search-btn" class="btn-cancel-circle">CANCELAR</button>
+        </div>
+
+        <!-- El resto de pantallas (Versus, Disputa) se mantienen igual en estructura pero se ajustan vía CSS -->
+        <div id="versus-screen" class="versus-fullscreen" style="display: none;">
+            <!-- ... Estructura previa de Versus ... -->
+            <div class="vs-background"></div>
+            <div class="player-side player-left">
+                <div class="character-image"><img id="match-player-img" src="images/personajes/queenDizzy.png"
+                        alt="Dizzy"></div>
+                <div class="player-tag">
+                    <div class="name-box"><span class="label">PLAYER 1</span>
+                        <h1 id="player-me">DAP0RY</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="vs-center">
+                <div class="vs-logo">VS</div>
+                <div class="match-meta">
+                    <p id="match-game">TEKKEN 8</p>
+                    <div class="stage-name">URBAN SQUARE (EVENING)</div>
+                </div>
+            </div>
+            <div class="player-side player-right">
+                <div class="character-image"><img src="images/personajes/zappa.png" alt="Zappa"></div>
+                <div class="player-tag">
+                    <div class="name-box"><span class="label">PLAYER 2</span>
+                        <h1 id="player-opponent">OPONENTE</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="report-overlay">
+                <div class="timer-float"><i class="fa-solid fa-clock"></i><span id="match-timer">15:00</span></div>
+                <div class="report-controls">
+                    <h3>¿RESULTADO?</h3>
+                    <div class="btns">
+                        <button class="btn-premium win" onclick="reportResult('win')">VICTORIA</button>
+                        <button class="btn-premium loss" onclick="reportResult('loss')">DERROTA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dispute-screen" class="match-card compact" style="display: none;">
+            <div class="icon-dispute"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h2>DISPUTA</h2>
+            <p>Los reportes no coinciden.</p>
+            <button onclick="window.location.href='inicio.html'" class="btn-auth">INICIO</button>
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="matchmaking.js"></script>
+</body>
+
+</html>

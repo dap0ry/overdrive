@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - OverDriveX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+    <div class="auth-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-text">OverDrive</span><span class="logo-x">X</span>
+        </a>
+        <div class="nav-links">
+            <a href="clasificacion.html" class="nav-item">CLASIFICACION</a>
+            <a href="wallpapers.html" class="nav-item">WALLPAPERS</a>
+            <a href="descargas.html" class="nav-item">DESCARGAR</a>
+            <a href="login.html" class="btn-login">INICIAR SESIÓN</a>
+            <a href="register.html" class="btn-signup">REGISTRARSE</a>
+        </div>
+    </nav>
+
+    <!-- Login Content -->
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <h2>INICIAR SESIÓN</h2>
+            <p>Bienvenido de nuevo a la arena.</p>
+            <form>
+                <div class="form-group">
+                    <label for="email">Email o Usuario</label>
+                    <input type="text" id="email" class="form-control" placeholder="Introduce tu email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-auth">Entrar</button>
+            </form>
+            <div class="auth-footer">
+                ¿No tienes cuenta? <a href="register.html">Regístrate</a>
+            </div>
+        </div>
+    </main>
+    <script src="auth.js"></script>
+
+</body>
+
+</html>

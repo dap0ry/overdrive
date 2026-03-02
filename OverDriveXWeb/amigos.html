@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigos - OverDriveX</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-text">OverDrive</span><span class="logo-x">X</span>
+        </a>
+        <div class="nav-links">
+            <a href="inicio.html" class="nav-item">INICIO</a>
+            <a href="wallpapers.html" class="nav-item">WALLPAPERS</a>
+            <a href="descargas.html" class="nav-item">DESCARGAR</a>
+            <!-- Auth injected here -->
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <main class="main-content">
+            <header class="welcome-section">
+                <h1>Mis <span class="highlight-red">Amigos</span></h1>
+                <p>Gestiona tu círculo, acepta solicitudes y compite en el ranking.</p>
+            </header>
+
+            <div class="content-row">
+                <!-- Left Column: Friends List & Requests -->
+                <div class="activity-section">
+                    <div class="friends-mgmt-header">
+                        <h3>Lista de Amigos</h3>
+                        <div class="search-box">
+                            <input type="text" id="friend-search-input" placeholder="Buscar por nombre...">
+                            <button id="friend-search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="requests-container" class="pending-requests-list" style="display: none;">
+                        <h4>Solicitudes Pendientes</h4>
+                        <div id="pending-list" class="activity-list">
+                            <!-- Requests injected here -->
+                        </div>
+                    </div>
+
+                    <div id="friends-list" class="friends-grid-list">
+                        <!-- Friends injected here -->
+                        <div class="loading-state">Cargando amigos...</div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Rank & Quick Add -->
+                <aside class="quick-actions-section">
+                    <h3>Top Ranking Amigos</h3>
+                    <div id="friends-ranking-table" class="ranking-simple-list">
+                        <!-- Ranking injected here -->
+                    </div>
+
+                    <div class="friend-add-box" style="margin-top: 2rem;">
+                        <h3>Añadir Amigo</h3>
+                        <div class="search-box">
+                            <input type="text" id="add-friend-name" placeholder="Nombre de usuario">
+                            <button id="add-friend-btn"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <p id="add-msg" class="msg-hint"></p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="friends.js"></script>
+</body>
+
+</html>

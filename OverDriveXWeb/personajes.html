@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Personajes - Estilo Avanzado</title>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="personajes.css">
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="character-select-page no-scroll">
+    <!-- Fullscreen dynamic background -->
+    <div id="dynamic-bg" class="dynamic-background"></div>
+    <div class="overlay-pattern"></div>
+
+    <!-- UI Overlay for NavBar / Actions -->
+    <nav class="navbar selector-navbar">
+        <a href="inicio.html" class="logo">
+            <span class="logo-text">OverDrive</span><span class="logo-x">X</span>
+        </a>
+        <div class="header-center">
+            <h1 class="glow-text">SELECCIÓN DE PERSONAJE</h1>
+        </div>
+        <div class="nav-links">
+            <div class="controls-hint">
+                <span><i class="fa-solid fa-arrows-up-down-left-right"></i> Mover</span>
+                <span><i class="fa-solid fa-arrow-turn-down-left"></i> [Enter] Seleccionar</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-selector-container split-layout">
+
+        <!-- Left Section: 3D Coverflow Carousel -->
+        <div class="left-section">
+            <div class="coverflow-container" id="coverflow-container">
+                <!-- Injected via JS -->
+                <!-- <div class="coverflow-item prev">...</div> -->
+                <!-- <div class="coverflow-item current">...</div> -->
+                <!-- <div class="coverflow-item next">...</div> -->
+            </div>
+            <div class="character-info-display">
+                <h2 id="current-char-name">NOMBRE PERSONAJE</h2>
+                <h3 id="current-game-title">TÍTULO DEL JUEGO</h3>
+            </div>
+        </div>
+
+        <!-- Right/Center Section: 3D Tilted Grid -->
+        <div class="right-section">
+            <div class="grid-3d-wrapper">
+                <div class="grid-3d-container" id="grid-3d-container">
+                    <!-- Rows injected via JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Center Footer Prompts -->
+    <div class="footer-prompts">
+        <div class="prompt-box" id="save-prompt">
+            <span class="btn-indicator">[ENTER]</span> Guardar Personaje
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="auth.js"></script>
+    <script src="personajes.js"></script>
+</body>
+
+</html>

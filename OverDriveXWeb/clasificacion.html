@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación Global - OverDriveX</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="clasificacion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="ranking-fixed-page">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-text">OverDrive</span><span class="logo-x">X</span>
+        </a>
+        <div class="nav-links">
+            <a href="clasificacion.html" class="nav-item">CLASIFICACION</a>
+            <a href="wallpapers.html" class="nav-item">WALLPAPERS</a>
+            <a href="descargas.html" class="nav-item">DESCARGAR</a>
+            <a href="login.html" class="btn-login">INICIAR SESIÓN</a>
+            <a href="register.html" class="btn-signup">REGISTRARSE</a>
+        </div>
+    </nav>
+
+    <div class="ranking-wrapper">
+        <header class="ranking-header">
+            <h1 class="glow-text">TOP <span class="highlight-red">RANKING</span> GLOBAL</h1>
+            <p>Los 10 mejores guerreros de la plataforma OverDriveX</p>
+        </header>
+
+        <div class="ranking-simple-list-container"
+            style="width: 100%; max-width: 600px; padding: 1.5rem; background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(15px); border: 1px solid #1a1a1a; border-radius: 16px;">
+            <div id="global-ranking-table" class="ranking-simple-list">
+                <div class="loading-state" style="text-align: center; padding: 2rem; color: #888;">Cargando campeones...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <script src="auth.js"></script>
+    <script src="clasificacion.js"></script>
+</body>
+
+</html>
